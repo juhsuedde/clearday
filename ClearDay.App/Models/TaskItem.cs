@@ -1,14 +1,24 @@
+using ClearDay.App.Enums;
+
 namespace ClearDay.App.Models;
 
 public class TaskItem
 {
-    public Guid Id { get; init; } = Guid.NewGuid();
-    public string Title { get; set; } = string.Empty;
-    public bool IsCompleted { get; private set; }
-    public DateTime CreatedAt { get; init; } = DateTime.Now;
+    public Guid Id { get; private set; }
+    public string Title { get; private set; }
+    public TodoStatus Status { get; private set; }
+    public DateTime CreatedAt { get; private set; }
+
+    public TaskItem(string title)
+    {
+        Id = Guid.NewGuid();
+        Title = title;
+        Status = TodoStatus.Pending;
+        CreatedAt = DateTime.UtcNow;
+    }
 
     public void MarkAsCompleted()
     {
-        IsCompleted = true;
+        Status = TodoStatus.Completed;
     }
 }

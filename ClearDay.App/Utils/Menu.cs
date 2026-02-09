@@ -1,4 +1,5 @@
 using ClearDay.App.Interfaces;
+using ClearDay.App.Enums;
 
 namespace ClearDay.App.Utils;
 
@@ -14,6 +15,7 @@ public static class Menu
             Console.WriteLine("2. List tasks");
             Console.WriteLine("3. Complete task");
             Console.WriteLine("0. Exit");
+            Console.Write("\nSelect an option: ");
 
             var option = Console.ReadLine();
 
@@ -22,24 +24,29 @@ public static class Menu
                 case "1":
                     Console.Write("Task title: ");
                     var title = Console.ReadLine();
-                    Console.WriteLine($"Task {title} created.");
                     taskService.AddTask(title ?? "");
                     break;
 
                 case "2":
-                    foreach (var task in taskService.GetAllTasks())
+                    var tasks = taskService.GetAllTasks();
+                    if (!tasks.Any()) Console.WriteLine("No tasks found.");
+                    
+                    foreach (var task in tasks)
                     {
-                        Console.WriteLine(
-                            $"{task.Id} | {(task.IsCompleted ? "[X]" : "[ ]")} {task.Title}"
-                        );
+                        var statusIcon = task.Status == TodoStatus.Completed ? "[X]" : "[ ]";
+                        Console.WriteLine($"{task.Id} | {statusIcon} {task.Title}");
                     }
+                    Console.WriteLine("\nPress any key to continue...");
                     Console.ReadKey();
                     break;
 
                 case "3":
-                    Console.Write("Task ID: ");
+                    Console.Write("Enter Task ID to complete: ");
                     if (Guid.TryParse(Console.ReadLine(), out var id))
-                        taskService.CompleteTask(id);
+                    {
+                        try { taskService.CompleteTask(id); }
+                        catch (Exception ex) { Console.WriteLine($"Error: {ex.Message}"); Console.ReadKey(); }
+                    }
                     break;
 
                 case "0":
