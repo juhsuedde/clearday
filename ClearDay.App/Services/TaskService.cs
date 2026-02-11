@@ -11,21 +11,17 @@ public class TaskService : ITaskService
     public void AddTask(string title)
     {
         if (string.IsNullOrWhiteSpace(title))
-            throw new ArgumentException("Task title cannot be empty.");
+            throw new ArgumentException("O título não pode ser vazio.");
 
         _tasks.Add(new TaskItem(title));
     }
 
-    public List<TaskItem> GetAllTasks()
-    {
-        return _tasks;
-    }
+    public List<TaskItem> GetAllTasks() => _tasks;
 
     public void CompleteTask(Guid taskId)
     {
         var task = _tasks.FirstOrDefault(t => t.Id == taskId);
-        if (task is null)
-            throw new InvalidOperationException("Task not found.");
+        if (task is null) throw new InvalidOperationException("Tarefa não encontrada.");
 
         task.MarkAsCompleted();
     }
