@@ -1,89 +1,41 @@
-# ClearDay
+# ClearDay ☀️
 
-ClearDay is a small **console application for organizing daily tasks**, built with **C# and .NET**.
+Este é o meu primeiro projeto focado em aprofundar os fundamentos de **C#** e **.NET 10**. A ideia do ClearDay não é ser apenas mais um "to-do list", mas sim um laboratório onde apliquei conceitos de organização de código que vejo em projetos reais de backend.
 
-I started this project to practice C# fundamentals and to apply concepts like code organization, separation of responsibilities, and clean structure — the kind of things that matter in real-world development, even in simple applications.
+### 🧠 Por que construí esse projeto?
+Como estudante de TI, eu queria sair do básico de "variáveis e loops" e entender como estruturar uma aplicação de forma profissional. Algumas decisões que tomei durante o desenvolvimento:
 
----
+* **Interface vs Implementação**: Usei `ITaskService` para entender como o desacoplamento facilita a manutenção do código.
+* **Controle de Estado**: Em vez de usar strings soltas, usei um Enum próprio (`TodoStatus`) para garantir que o fluxo da tarefa fosse seguro e sem conflitos com tipos nativos do .NET.
+* **Encapsulamento**: Apliquei `private set` nas propriedades do modelo para garantir que os dados só sejam alterados através dos métodos de negócio corretos.
+* **Persistência Real**: Implementei a gravação em um arquivo `tasks.json` para que as tarefas não sumam ao fechar o terminal, praticando serialização e manipulação de arquivos.
 
-## What the application does
+### 🛠️ O que tem "debaixo do capô"
+* **Linguagem**: C# (.NET 10).
+* **Ambiente**: Desenvolvido no macOS usando o JetBrains Rider.
+* **Formato de Dados**: JSON (usando `System.Text.Json`).
 
-ClearDay allows you to manage tasks directly from the terminal. The focus is not on having many features, but on having **clear, readable, and well-structured code**.
+### 📂 Como o projeto está organizado
+* `Models/`: Onde fica a lógica da entidade `TaskItem`.
+* `Services/`: O "coração" do app, onde os dados são processados e salvos.
+* `Interfaces/`: Os contratos que definem o que o serviço deve fazer.
+* `Utils/`: Toda a interação com o usuário via terminal (Menu).
 
-Current features:
-
-* Create tasks
-* View all tasks
-* Mark tasks as completed
-* Simple text-based menu
-
----
-
-## Tech choices
-
-* **C# / .NET 10** – core language and runtime
-* **Console Application** – keeps the project focused on logic and structure
-* **JetBrains Rider** – development environment
-* **Git & GitHub** – version control and project history
-
----
-
-## Project structure
-
-```text
-ClearDay.App
-├── Models        # Domain models
-├── Interfaces    # Service contracts
-├── Services      # Application logic
-├── Utils         # Menu and helper classes
-└── Program.cs    # Entry point
-```
-
-The project is structured this way to keep concerns separated and to make future changes (such as moving to a Web API) easier.
-
----
-
-## How to run the project
-
-You need the **.NET 10 SDK** installed.
-
-```bash
-git clone https://github.com/juhsuedde/clearday.git
+### 🚀 Como testar
+Se você tiver o .NET 10 instalado, é só clonar e rodar:
+`git clone https://github.com/SEU_USUARIO/clearday.git
 cd clearday
-dotnet run --project ClearDay.App
-```
+dotnet run --project ClearDay.App`
 
 ---
 
-## What I practiced with this project
-
-* Object-Oriented Programming in C#
-* Interfaces and abstractions
-* Separation of concerns
-* Basic error handling
-* Writing small, focused classes
-* Using Git with meaningful commits
-
----
-
-## Possible next steps
-
-Some improvements I plan to work on:
-
-* Better input validation and user feedback
-* Persisting tasks (file or database)
-* Refactoring the project into an ASP.NET Web API
-* Adding automated tests
-
----
-
-## About me
+## Sobre mim
 
 **Juliana Suedde**
 
-IT / Computer Science student
+Estudante de TI
 
-Interested in backend development with C#
+Focada em desenvolvimento backend com ecossistema .NET.
 
 ---
 
