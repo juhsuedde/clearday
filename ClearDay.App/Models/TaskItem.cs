@@ -19,6 +19,9 @@ public class TaskItem
 
     public void MarkAsCompleted()
     {
+        if (Status == TodoStatus.Completed)
+            return;
+
         Status = TodoStatus.Completed;
     }
 }

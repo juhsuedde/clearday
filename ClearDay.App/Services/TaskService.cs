@@ -16,7 +16,7 @@ public class TaskService : ITaskService
         _tasks.Add(new TaskItem(title));
     }
 
-    public List<TaskItem> GetAllTasks() => _tasks;
+    public IReadOnlyList<TaskItem> GetAllTasks() => _tasks.AsReadOnly();
 
     public void CompleteTask(Guid taskId)
     {
