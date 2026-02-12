@@ -1,28 +1,39 @@
-using ClearDay.App.Interfaces;
 using ClearDay.App.Models;
-using ClearDay.App.Enums;
+using ClearDay.App.Persistence;
+using ClearDay.App.Interfaces;
+
 
 namespace ClearDay.App.Services;
 
 public class TaskService : ITaskService
 {
-    private readonly List<TaskItem> _tasks = new();
+    private readonly List<TaskItem> _tasks;
+    private readonly JsonTaskRepository _repository;
+
+    public TaskService()
+    {
+        _repository = new JsonTaskRepository();
+        _tasks = _repository.Load();
+    }
 
     public void AddTask(string title)
     {
-        if (string.IsNullOrWhiteSpace(title))
-            throw new ArgumentException("O título não pode ser vazio.");
-
-        _tasks.Add(new TaskItem(title));
+        var task = new TaskItem(title);
+        _tasks.Add(task);
+        _repository.Save(_tasks);
     }
 
-    public IReadOnlyList<TaskItem> GetAllTasks() => _tasks.AsReadOnly();
+    public IReadOnlyList<TaskItem> GetAllTasks()
+        => _tasks.AsReadOnly();
 
-    public void CompleteTask(Guid taskId)
+    public void CompleteTask(Guid id)
     {
-        var task = _tasks.FirstOrDefault(t => t.Id == taskId);
-        if (task is null) throw new InvalidOperationException("Tarefa não encontrada.");
+        var task = _tasks.FirstOrDefault(t => t.Id == id);
+
+        if (task is null)
+            return;
 
         task.MarkAsCompleted();
+        _repository.Save(_tasks);
     }
 }
