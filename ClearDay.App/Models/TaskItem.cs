@@ -17,7 +17,6 @@ public class TaskItem
         CreatedAt = DateTime.UtcNow;
     }
 
-    // Construtor vazio necessário para desserialização do JSON
     private TaskItem() { }
 
     public void MarkAsCompleted()

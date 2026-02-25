@@ -1,42 +1,47 @@
-# ClearDay ☀️
+# clearday
 
-Este é o meu primeiro projeto focado em aprofundar os fundamentos de **C#** e **.NET 10**. A ideia do ClearDay não é ser apenas mais um "to-do list", mas sim um laboratório onde apliquei conceitos de organização de código que vejo em projetos reais de backend.
+Esse é um aplicativo de console em C# / .NET 10 para organizar tarefas, feito como parte do meu processo de aprendizado.
 
-### 🧠 Por que construí esse projeto?
-Como estudante de TI, eu queria sair do básico de "variáveis e loops" e entender como estruturar uma aplicação de forma profissional. Algumas decisões que tomei durante o desenvolvimento:
+## Por que fiz esse projeto?
 
-* **Interface vs Implementação**: Usei `ITaskService` para entender como o desacoplamento facilita a manutenção do código.
-* **Controle de Estado**: Em vez de usar strings soltas, usei um Enum próprio (`TodoStatus`) para garantir que o fluxo da tarefa fosse seguro e sem conflitos com tipos nativos do .NET.
-* **Encapsulamento**: Apliquei `private set` nas propriedades do modelo para garantir que os dados só sejam alterados através dos métodos de negócio corretos.
-* **Persistência Real**: Implementei a gravação em um arquivo `tasks.json` para que as tarefas não sumam ao fechar o terminal, praticando serialização e manipulação de arquivos.
+Como estudante de TI, eu queria entender melhor como estruturar um projeto real além dos fundamentos básicos de C#.  
+Usei esse app para praticar organização de código, responsabilidades claras e padrões simples que aparecem em backend profissionais.
 
-### 🛠️ O que tem "debaixo do capô"
-* **Linguagem**: C# (.NET 10).
-* **Ambiente**: Desenvolvido no macOS usando o JetBrains Rider.
-* **Formato de Dados**: JSON (usando `System.Text.Json`).
+## O que ele faz hoje
 
-### 📂 Como o projeto está organizado
-* `Models/`: Onde fica a lógica da entidade `TaskItem`.
-* `Services/`: O "coração" do app, onde os dados são processados e salvos.
-* `Interfaces/`: Os contratos que definem o que o serviço deve fazer.
-* `Utils/`: Toda a interação com o usuário via terminal (Menu).
+- Permite criar, listar e gerenciar tarefas pelo terminal
+- Armazena as tarefas num arquivo `tasks.json` para persistir entre execuções
+- Usa enum para controlar o estado das tarefas de forma segura (evitando strings soltas)
 
-### 🚀 Como testar
-Se você tiver o .NET 10 instalado, é só clonar e rodar:
-`git clone https://github.com/SEU_USUARIO/clearday.git
+## Como funciona
+
+O app separa claramente as partes do código:
+
+- **Interfaces** definem contratos
+- **Services** implementam a lógica de negócio
+- **Models** representam entidades como `TaskItem`
+- **Utils** cuidam da interação com o usuário no terminal
+
+Isso deixa o código mais fácil de manter e evoluir.
+
+## O que ainda quero melhorar
+
+- Refinar a experiência no terminal
+- Adicionar testes automatizados
+- Evoluir essa estrutura para uma API no futuro
+
+## Tecnologias usadas
+
+- C#
+- .NET 10
+- JSON (System.Text.Json)
+
+## Como testar
+
+Com .NET 10 instalado:
+
+```bash
+git clone https://github.com/juhsuedde/clearday.git
 cd clearday
-dotnet run --project ClearDay.App`
-
----
-
-## Sobre mim
-
-**Juliana Suedde**
-
-Estudante de TI
-
-Focada em desenvolvimento backend com ecossistema .NET.
-
----
-
-This project is part of my learning process and portfolio, and it will continue to evolve as I improve my skills.
+dotnet run --project ClearDay.App
+```
